@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosso dia 24 🩷</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+
+      background:
+        linear-gradient(
+          135deg,
+          #e63946 0%,
+          #ff8c42 35%,
+          #2196f3 70%,
+          #45c96b 100%
+        );
+
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* =========================
+       TELA DE ENTRADA
+    ========================= */
+
+    #entrada {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      text-align: center;
+      padding: 30px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #e63946,
+          #ff8c42,
+          #2196f3,
+          #45c96b
+        );
+    }
+
+    .godzilla-entrada {
+      width: 150px;
+      height: 150px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+
+      background: rgba(0, 0, 0, 0.22);
+
+      border: 3px solid rgba(255,255,255,0.5);
+
+      box-shadow:
+        0 0 30px rgba(255,255,255,0.3);
+
+      font-size: 75px;
+
+      animation:
+        respirar 2s infinite alternate;
+    }
+
+    @keyframes respirar {
+      from {
+        transform: scale(1);
+      }
+
+      to {
+        transform: scale(1.08);
+      }
+    }
+
+    #entrada h1 {
+      margin: 25px 0 10px;
+
+      font-size: 38px;
+
+      text-shadow:
+        3px 3px 10px rgba(0,0,0,0.35);
+    }
+
+    #entrada p {
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    /* BOTÃO FOFO */
+
+    .botao-entrada {
+      border: none;
+
+      padding: 16px 30px;
+
+      border-radius: 40px;
+
+      background: white;
+      color: #e63946;
+
+      font-size: 18px;
+      font-weight: bold;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 8px 25px rgba(0,0,0,0.3);
+
+      transition:
+        transform 0.3s,
+        box-shadow 0.3s;
+    }
+
+    .botao-entrada:hover {
+      transform: scale(1.08);
+
+      box-shadow:
+        0 10px 30px rgba(0,0,0,0.4);
+    }
+
+
+    /* =========================
+       CONTEÚDO
+    ========================= */
+
+    .pagina {
+      min-height: 100vh;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      padding: 30px 15px;
+    }
+
+    .carta-container {
+      width: 100%;
+      max-width: 680px;
+
+      padding: 30px;
+
+      background: rgba(0,0,0,0.32);
+
+      border-radius: 30px;
+
+      border:
+        2px solid rgba(255,255,255,0.35);
+
+      box-shadow:
+        0 15px 50px rgba(0,0,0,0.35);
+
+      backdrop-filter: blur(12px);
+
+      text-align: center;
+    }
+
+
+    /* GODZILLA */
+
+    .godzilla {
+      font-size: 75px;
+
+      margin-bottom: 5px;
+
+      animation:
+        balancar 2s infinite alternate;
+    }
+
+    @keyframes balancar {
+      from {
+        transform: rotate(-4deg);
+      }
+
+      to {
+        transform: rotate(4deg);
+      }
+    }
+
+
+    /* TÍTULO */
+
+    h2 {
+      margin: 5px 0 12px;
+
+      font-size: 38px;
+
+      text-shadow:
+        3px 3px 8px rgba(0,0,0,0.4);
+    }
+
+    .linha-coracoes {
+      font-size: 25px;
+
+      letter-spacing: 5px;
+
+      margin-bottom: 25px;
+    }
+
+
+    /* CARTA */
+
+    .carta {
+      padding: 28px;
+
+      background:
+        rgba(255,255,255,0.15);
+
+      border-radius: 22px;
+
+      border:
+        1px solid rgba(255,255,255,0.25);
+
+      text-align: left;
+
+      font-size: 17px;
+
+      line-height: 1.8;
+
+      box-shadow:
+        inset 0 0 20px rgba(255,255,255,0.05);
+    }
+
+
+    /* CORAÇÕES FLUTUANTES */
+
+    .coracao {
+      position: fixed;
+
+      bottom: -40px;
+
+      pointer-events: none;
+
+      font-size: 25px;
+
+      z-index: 2;
+
+      animation:
+        subir 7s linear forwards;
+    }
+
+    @keyframes subir {
+
+      0% {
+        transform:
+          translateY(0)
+          rotate(0deg);
+
+        opacity: 0;
+      }
+
+      15% {
+        opacity: 1;
+      }
+
+      100% {
+        transform:
+          translateY(-110vh)
+          rotate(360deg);
+
+        opacity: 0;
+      }
+    }
+
+
+    /* RESPONSIVO */
+
+    @media (max-width: 500px) {
+
+      #entrada h1 {
+        font-size: 30px;
+      }
+
+      .carta-container {
+        padding: 20px;
+      }
+
+      h2 {
+        font-size: 32px;
+      }
+
+      .carta {
+        padding: 20px;
+        font-size: 16px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+
+  <!-- =========================
+       TELA INICIAL
+  ========================= -->
+
+  <div id="entrada">
+
+    <div class="godzilla-entrada">
+      🦖
+    </div>
+
+    <h1>
+      Uma surpresa para você
+    </h1>
+
+    <p>
+      Nosso dia 24 🩷
+    </p>
+
+    <button
+      class="botao-entrada"
+      onclick="entrarNoSite()"
+    >
+      🩷 Clique para entrar 🩷
+    </button>
+
+  </div>
+
+
+  <!-- =========================
+       MÚSICA
+  ========================= -->
+
+  <audio id="musica" loop>
+    <source src="stand-by-me.mp3" type="audio/mpeg">
+  </audio>
+
+
+  <!-- =========================
+       PÁGINA
+  ========================= -->
+
+  <main class="pagina">
+
+    <section class="carta-container">
+
+      <div class="godzilla">
+        🦖
+      </div>
+
+      <h2>
+        Meu amor 🩷
+      </h2>
+
+      <div class="linha-coracoes">
+        ❤️ 🧡 💙 💚 🩷
+      </div>
+
+
+      <div class="carta">
+
+        Meu amor, hoje é o nosso dia, o nosso dia 24. Sei que estamos longe um do outro agora, mas prometo que quando eu te ver eu irei te encher de beijos, abraços, cheirinho e muitooooooo carinho, goistozoooooooo. Saiba que você é e sempre foi o melhor namorado do MUNDO TODOOOOOO. Eu amo tudo que você faz pela gente. Depois que eu conheci você, minha vida mudou para me melhor, e ver a gente crescendo juntos me deixa com o coração tão quentinho, saber que eu vou ter você pra sempre até a gente ficar bem velhinhos cuidando um do outro, eu mal posso esperar pra morar com você e fazer a nossa própria família 🩷🩷🩷 eu ti amo mais que dinossauro, açaí e docinhos 🩷🩷🩷 obrigado por existir e ser esse menino tão incrível que você é e falta pouco pro dia 30 heinnn! ME AGUARDEEEEWW. Tenha uma ótima aulinha, meu amor 🩷 até mais tardeeeew! MUAH MUAH MUAH MUAH MUAH MUAHHHHHHH
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================= -->
+
+  <script>
+
+    function entrarNoSite() {
+
+      const entrada =
+        document.getElementById("entrada");
+
+      const musica =
+        document.getElementById("musica");
+
+      entrada.style.display = "none";
+
+      musica.play().catch(function() {
+        console.log(
+          "O navegador bloqueou a reprodução."
+        );
+      });
+
+      criarCoracoes();
+
+    }
+
+
+    function criarCoracoes() {
+
+      const coracoes = [
+        "❤️",
+        "🧡",
+        "💙",
+        "💚",
+        "🩷",
+        "💕",
+        "💗"
+      ];
+
+
+      for (let i = 0; i < 30; i++) {
+
+        const coracao =
+          document.createElement("div");
+
+        coracao.className =
+          "coracao";
+
+        coracao.innerHTML =
+          coracoes[
+            Math.floor(
+              Math.random() *
+              coracoes.length
+            )
+          ];
+
+        coracao.style.left =
+          Math.random() * 100 + "vw";
+
+        coracao.style.animationDuration =
+          (4 + Math.random() * 5) + "s";
+
+        coracao.style.animationDelay =
+          Math.random() * 2 + "s";
+
+        document.body.appendChild(
+          coracao
+        );
+
+
+        setTimeout(function() {
+
+          coracao.remove();
+
+        }, 10000);
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
